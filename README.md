@@ -1,6 +1,6 @@
 # Playwright Learning
 
-A small Playwright Test project for practicing browser automation with TypeScript. The current example tests use the public Playwright website.
+A Playwright learning project with TypeScript examples for browser tests, direct browser automation, and isolated browser contexts. Examples currently navigate to the Playwright documentation, `https://sdet.live`, and the VWO login page.
 
 ## Requirements
 
@@ -52,11 +52,13 @@ The test runner writes an HTML report after a run. Open it with:
 npx playwright show-report
 ```
 
-## Examples in this project
+## Playwright Test examples
 
-The examples are in [`tests/01_example.spec.ts`](tests/01_example.spec.ts).
+The test files are in [`tests/01_Playwright_Basics/`](tests/01_Playwright_Basics/). Playwright Test discovers the `*.spec.ts` file names below when you run `npx playwright test`.
 
 ### Check a page title
+
+In [`01_example.spec.ts`](tests/01_Playwright_Basics/01_example.spec.ts), the test navigates to the Playwright website and checks that the title contains "Playwright":
 
 ```ts
 test('has title', async ({ page }) => {
@@ -67,7 +69,7 @@ test('has title', async ({ page }) => {
 
 This uses the built-in `page` fixture to navigate to a page and an auto-retrying Playwright assertion to check that its title contains "Playwright".
 
-### Find and click a link, then check a heading
+The same file also demonstrates finding and clicking a link by its accessible role and name, then checking that the Installation heading is visible:
 
 ```ts
 test('get started link', async ({ page }) => {
@@ -79,7 +81,22 @@ test('get started link', async ({ page }) => {
 });
 ```
 
-This demonstrates accessible role-based locators, clicking an element, and checking that the resulting page displays the expected heading.
+### Navigate to the TTA site
+
+[`04_tta_verify.spec.ts`](tests/01_Playwright_Basics/04_tta_verify.spec.ts) defines a Playwright Test that opens `https://sdet.live`. It currently checks navigation only; it does not yet assert a title, element, or other application state.
+
+Run the automatically discovered tests with:
+
+```bash
+npx playwright test
+```
+
+## Direct Playwright API practice
+
+These `.ts` files are standalone browser-automation examples, not `*.spec.ts` test files, so they are not included in the normal `npx playwright test` run:
+
+- [`03_Normal_PW.ts`](tests/01_Playwright_Basics/03_Normal_PW.ts) practices launching Chromium, creating a browser context and page, navigating to the VWO login page, reading the page title, and closing the page, context, and browser.
+- [`02_Multiple_Context.ts`](tests/01_Playwright_Basics/02_Multiple_Context.ts) practices creating separate browser contexts and pages for Admin and Viewer sessions, navigating to the VWO login page, and closing each context and the browser.
 
 ## Configuration
 
@@ -101,6 +118,6 @@ The workflow in [`.github/workflows/playwright.yml`](.github/workflows/playwrigh
 
 ## Project files
 
-- `tests/01_example.spec.ts` - example title and navigation/assertion tests
+- `tests/01_Playwright_Basics/` - Playwright Test specs and direct browser API examples
 - `playwright.config.ts` - test runner and browser project configuration
 - `.github/workflows/playwright.yml` - GitHub Actions workflow
